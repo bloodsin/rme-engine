@@ -1,0 +1,351 @@
+/******************************************************************************/
+/* ravemark_theme.css                                                         */
+/******************************************************************************/
+/*                            This file is part of                            */
+/*                                KAIJU ENGINE                                */
+/*                          https://kaijuengine.com/                          */
+/******************************************************************************/
+/* RavenMark Games - Dark Gothic Theme                                        */
+/*                                                                            */
+/* A dark, gothic aesthetic theme with crimson accents and muted gold         */
+/* highlights for the Kaiju Engine editor interface.                          */
+/*                                                                            */
+/* Color Palette:                                                             */
+/*   - Near-black backgrounds: #0b0b0d, #121216                               */
+/*   - Deep crimson accents: #7a0c0c, #a11212                                 */
+/*   - Muted gold highlights: #c9a24d                                          */
+/******************************************************************************/
+
+/* ============================================================================
+   Global Background Colors
+   ============================================================================ */
+
+/* Primary dark backgrounds */
+.bar,
+.left,
+.right,
+#rightBody,
+.settingsBox,
+.settingsBody,
+.shadingBody {
+	background-color: #0b0b0d !important;
+}
+
+/* Secondary darker backgrounds */
+.center,
+.content,
+body {
+	background-color: #121216 !important;
+}
+
+/* Slightly lighter panels */
+.leftEntry,
+.entry,
+.contentEntry,
+.menuEntry,
+.shadingNode,
+.dataBox,
+.fileEntry {
+	background-color: #1a1a1e !important;
+}
+
+/* ============================================================================
+   Text Colors
+   ============================================================================ */
+
+/* Default text - light gray for good readability */
+body,
+.bar,
+.left,
+.center,
+.right,
+span,
+label,
+p,
+div {
+	color: #c0c0c0 !important;
+}
+
+/* Headings with subtle gold tint */
+h1, h2, h3, h4, h5, h6 {
+	color: #d4d4d4 !important;
+}
+
+/* ============================================================================
+   Interactive Elements - Crimson Accents
+   ============================================================================ */
+
+/* Buttons */
+button,
+.button,
+.btn {
+	background-color: #7a0c0c !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #5a0909 !important;
+}
+
+button:hover,
+.button:hover,
+.btn:hover {
+	background-color: #a11212 !important;
+	color: #ffffff !important;
+	border-color: #7a0c0c !important;
+}
+
+button:active,
+.button:active,
+.btn:active {
+	background-color: #8d0e0e !important;
+}
+
+/* Links */
+a:link {
+	color: #c9a24d !important;
+	text-decoration: underline;
+}
+
+a:visited {
+	color: #b89540 !important;
+}
+
+a:hover {
+	color: #e0c070 !important;
+}
+
+/* ============================================================================
+   Selected/Active States - Muted Gold
+   ============================================================================ */
+
+.leftEntrySelected,
+.entrySelected,
+.contentEntrySelected,
+.selected,
+[selected] {
+	background-color: #c9a24d !important;
+	color: #0b0b0d !important;
+}
+
+.leftEntry:hover,
+.entry:hover,
+.contentEntry:hover,
+.menuEntry:hover,
+.fileEntry:hover {
+	background-color: #2a2a2e !important;
+	color: #ffffff !important;
+}
+
+/* Menu and navigation hover states */
+.bar span:hover,
+.menuEntry:hover {
+	color: #c9a24d !important;
+}
+
+/* ============================================================================
+   Borders and Separators
+   ============================================================================ */
+
+/* Subtle borders with crimson tint */
+.border,
+.bordered,
+input,
+textarea,
+select {
+	border-color: #3a1010 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: #7a0c0c !important;
+	outline: 1px solid #7a0c0c !important;
+}
+
+/* ============================================================================
+   Input Fields
+   ============================================================================ */
+
+input,
+textarea,
+select {
+	background-color: #1a1a1e !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #3a1010 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: #707070 !important;
+}
+
+/* ============================================================================
+   Scrollbars (if applicable)
+   ============================================================================ */
+
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: #0b0b0d;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #3a1010;
+	border: 2px solid #0b0b0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #7a0c0c;
+}
+
+/* ============================================================================
+   Status Indicators
+   ============================================================================ */
+
+/* Success states with gold */
+.success,
+.valid {
+	color: #c9a24d !important;
+}
+
+/* Error states with brighter crimson */
+.error,
+.invalid {
+	color: #d41f1f !important;
+}
+
+/* Warning states */
+.warning {
+	color: #d89020 !important;
+}
+
+/* ============================================================================
+   Tables and Lists
+   ============================================================================ */
+
+table {
+	border-color: #3a1010 !important;
+}
+
+th {
+	background-color: #0b0b0d !important;
+	color: #c9a24d !important;
+	border-color: #3a1010 !important;
+}
+
+td {
+	background-color: #1a1a1e !important;
+	border-color: #2a1010 !important;
+}
+
+tr:hover td {
+	background-color: #2a2a2e !important;
+}
+
+/* ============================================================================
+   Modal/Overlay Elements
+   ============================================================================ */
+
+.overlay,
+.modal,
+.popup,
+.dialog {
+	background-color: #0b0b0d !important;
+	border: 2px solid #7a0c0c !important;
+	box-shadow: 0 4px 20px rgba(122, 12, 12, 0.5) !important;
+}
+
+.overlayBackground,
+.modalBackground {
+	background-color: rgba(11, 11, 13, 0.85) !important;
+}
+
+/* ============================================================================
+   Logo and Branding
+   ============================================================================ */
+
+.logo {
+	background-color: #7a0c0c !important;
+}
+
+.logo:hover {
+	background-color: #a11212 !important;
+}
+
+/* ============================================================================
+   Workspace-Specific Elements
+   ============================================================================ */
+
+/* Shader/Node editor */
+.shadingNode {
+	border: 1px solid #7a0c0c !important;
+}
+
+.shadingNode:hover {
+	border-color: #a11212 !important;
+}
+
+/* Content browser tiles */
+.contentTile {
+	background-color: #1a1a1e !important;
+	border: 1px solid #3a1010 !important;
+}
+
+.contentTile:hover {
+	background-color: #2a2a2e !important;
+	border-color: #7a0c0c !important;
+}
+
+/* ============================================================================
+   Code/Text Editor Hints
+   ============================================================================ */
+
+code,
+pre,
+.code,
+.monospace {
+	background-color: #0b0b0d !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #3a1010 !important;
+}
+
+/* Syntax highlighting suggestions */
+.keyword {
+	color: #c9a24d !important;
+}
+
+.string {
+	color: #a8a8a8 !important;
+}
+
+.comment {
+	color: #606060 !important;
+	font-style: italic;
+}
+
+/* ============================================================================
+   Disabled States
+   ============================================================================ */
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[disabled] {
+	background-color: #1a1a1e !important;
+	color: #505050 !important;
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* ============================================================================
+   Tooltips and Hints
+   ============================================================================ */
+
+.tooltip,
+[title]:hover::after {
+	background-color: #0b0b0d !important;
+	color: #c9a24d !important;
+	border: 1px solid #7a0c0c !important;
+}

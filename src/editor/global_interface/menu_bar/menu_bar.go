@@ -39,6 +39,8 @@ package menu_bar
 import (
 	"kaiju/editor/editor_overlay/create_entity_data"
 	"kaiju/editor/editor_overlay/input_prompt"
+	"kaiju/editor/rme_tools/diagnostics"
+	"kaiju/editor/rme_tools/netsession"
 	"kaiju/engine"
 	"kaiju/engine/systems/logging"
 	"kaiju/engine/ui"
@@ -64,38 +66,41 @@ func (b *MenuBar) Initialize(host *engine.Host, handler MenuBarHandler) error {
 	var err error
 	b.doc, err = markup.DocumentFromHTMLAsset(&b.uiMan, "editor/ui/global/menu_bar.go.html",
 		nil, map[string]func(*document.Element){
-			"clickLogo":             b.openMenuTarget,
-			"clickFile":             b.openMenuTarget,
-			"clickEdit":             b.openMenuTarget,
-			"clickCreate":           b.openMenuTarget,
-			"clickHelp":             b.openMenuTarget,
-			"clickStage":            b.clickStage,
-			"clickContent":          b.clickContent,
-			"clickShading":          b.clickShading,
-			"clickAnimation":        b.clickAnimation,
-			"clickUI":               b.clickUI,
-			"clickSettings":         b.clickSettings,
-			"clickNewStage":         b.clickNewStage,
-			"clickOpenStage":        b.clickOpenStage,
-			"clickSaveStage":        b.clickSaveStage,
-			"clickOpenCodeEditor":   b.clickOpenCodeEditor,
-			"clickBuild":            b.clickBuild,
-			"clickBuildAndRun":      b.clickBuildAndRun,
-			"clickRunCurrentStage":  b.clickRunCurrentStage,
-			"clickBuildAndroid":     b.clickBuildAndroid,
-			"clickBuildRunAndroid":  b.clickBuildRunAndroid,
-			"clickCreateEntityData": b.clickCreateEntityData,
-			"clickCreateHtmlUi":     b.clickCreateHtmlUi,
-			"clickNewCamera":        b.clickNewCamera,
-			"clickNewEntity":        b.clickNewEntity,
-			"clickNewLight":         b.clickNewLight,
-			"clickAbout":            b.clickAbout,
-			"clickLogs":             b.clickLogs,
-			"clickIssues":           b.clickIssues,
-			"clickRepository":       b.clickRepository,
-			"clickJoinMailingList":  b.clickJoinMailingList,
-			"clickMailArchives":     b.clickMailArchives,
-			"popupMiss":             b.popupMiss,
+			"clickLogo":                b.openMenuTarget,
+			"clickFile":                b.openMenuTarget,
+			"clickEdit":                b.openMenuTarget,
+			"clickCreate":              b.openMenuTarget,
+			"clickRavenMark":           b.openMenuTarget,
+			"clickHelp":                b.openMenuTarget,
+			"clickStage":               b.clickStage,
+			"clickContent":             b.clickContent,
+			"clickShading":             b.clickShading,
+			"clickAnimation":           b.clickAnimation,
+			"clickUI":                  b.clickUI,
+			"clickSettings":            b.clickSettings,
+			"clickNewStage":            b.clickNewStage,
+			"clickOpenStage":           b.clickOpenStage,
+			"clickSaveStage":           b.clickSaveStage,
+			"clickOpenCodeEditor":      b.clickOpenCodeEditor,
+			"clickBuild":               b.clickBuild,
+			"clickBuildAndRun":         b.clickBuildAndRun,
+			"clickRunCurrentStage":     b.clickRunCurrentStage,
+			"clickBuildAndroid":        b.clickBuildAndroid,
+			"clickBuildRunAndroid":     b.clickBuildRunAndroid,
+			"clickCreateEntityData":    b.clickCreateEntityData,
+			"clickCreateHtmlUi":        b.clickCreateHtmlUi,
+			"clickNewCamera":           b.clickNewCamera,
+			"clickNewEntity":           b.clickNewEntity,
+			"clickNewLight":            b.clickNewLight,
+			"clickAbout":               b.clickAbout,
+			"clickDiagnostics":         b.clickDiagnostics,
+			"clickNetSessionInspector": b.clickNetSessionInspector,
+			"clickLogs":                b.clickLogs,
+			"clickIssues":              b.clickIssues,
+			"clickRepository":          b.clickRepository,
+			"clickJoinMailingList":     b.clickJoinMailingList,
+			"clickMailArchives":        b.clickMailArchives,
+			"popupMiss":                b.popupMiss,
 		})
 	b.doc.Clean()
 	return err
@@ -306,6 +311,24 @@ func (b *MenuBar) clickNewLight(*document.Element) {
 func (b *MenuBar) clickAbout(*document.Element) {
 	defer tracing.NewRegion("MenuBar.clickAbout").End()
 	b.hidePopups()
+}
+
+func (b *MenuBar) clickDiagnostics(*document.Element) {
+	defer tracing.NewRegion("MenuBar.clickDiagnostics").End()
+	b.hidePopups()
+	b.handler.BlurInterface()
+	diagnostics.Show(b.uiMan.Host, func() {
+		b.handler.FocusInterface()
+	})
+}
+
+func (b *MenuBar) clickNetSessionInspector(*document.Element) {
+	defer tracing.NewRegion("MenuBar.clickNetSessionInspector").End()
+	b.hidePopups()
+	b.handler.BlurInterface()
+	netsession.Show(b.uiMan.Host, func() {
+		b.handler.FocusInterface()
+	})
 }
 
 func (b *MenuBar) clickLogs(*document.Element) {

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<style>
+			body { z-index: 99.5; }
+			.overlay {
+				position: absolute;
+				width: 40%;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50% -50%);
+				color: white;
+				background-color: #0b0b0d;
+				border: 3px solid #7a0c0c;
+				border-radius: 8px;
+				padding: 20px;
+				box-shadow: 0 4px 20px rgba(122, 12, 12, 0.5);
+			}
+			h1 {
+				text-align: center;
+				color: #c9a24d;
+				margin-top: 0;
+				margin-bottom: 20px;
+			}
+			.diagnosticRow {
+				display: flex;
+				justify-content: space-between;
+				padding: 10px;
+				margin: 8px 0;
+				background-color: #1a1a1e;
+				border: 1px solid #3a1010;
+				border-radius: 4px;
+			}
+			.diagnosticLabel {
+				font-weight: bold;
+				color: #c0c0c0;
+			}
+			.diagnosticValue {
+				color: #c9a24d;
+				font-family: monospace;
+			}
+			.btns {
+				width: 100%;
+				margin-top: 20px;
+				text-align: center;
+			}
+			button {
+				background-color: #7a0c0c;
+				color: #e0e0e0;
+				border: 1px solid #5a0909;
+				padding: 10px 20px;
+				margin: 0 10px;
+				cursor: pointer;
+				border-radius: 4px;
+				font-size: 14px;
+			}
+			button:hover {
+				background-color: #a11212;
+				color: #ffffff;
+			}
+			button:active {
+				background-color: #8d0e0e;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="overlay">
+			<h1>{{.Title}}</h1>
+			
+			<div class="diagnosticRow">
+				<span class="diagnosticLabel">Engine Name:</span>
+				<span id="engineName" class="diagnosticValue">{{.EngineName}}</span>
+			</div>
+			
+			<div class="diagnosticRow">
+				<span class="diagnosticLabel">Build Type:</span>
+				<span id="buildType" class="diagnosticValue">{{.BuildType}}</span>
+			</div>
+			
+			<div class="diagnosticRow">
+				<span class="diagnosticLabel">Steam Detected:</span>
+				<span id="steamDetected" class="diagnosticValue">{{.SteamDetected}}</span>
+			</div>
+			
+			<div class="diagnosticRow">
+				<span class="diagnosticLabel">NetSession Active:</span>
+				<span id="netSessionActive" class="diagnosticValue">{{.NetSessionActive}}</span>
+			</div>
+			
+			<div class="btns">
+				<button onclick="refresh">Refresh Diagnostics</button>
+				<button onclick="close">Close</button>
+			</div>
+		</div>
+	</body>
+</html>

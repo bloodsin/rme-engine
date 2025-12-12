@@ -1,0 +1,305 @@
+/* RavenMark Games - Dark Gothic Editor Theme */
+
+/* ============================================================================
+   Global Backgrounds - Near-black
+   ============================================================================ */
+.bar,
+.left,
+.right,
+.settingsBox,
+.settingsBody,
+.shadingBody,
+#rightBody {
+	background-color: #0b0b0d !important;
+}
+
+.center,
+.content,
+body {
+	background-color: #121216 !important;
+}
+
+.leftEntry,
+.entry,
+.contentEntry,
+.menuEntry,
+.shadingNode,
+.dataBox,
+.fileEntry {
+	background-color: #1a1a1e !important;
+}
+
+/* ============================================================================
+   Text - Light gray for readability
+   ============================================================================ */
+body,
+.bar,
+.left,
+.center,
+.right,
+span,
+label,
+p,
+div {
+	color: #c0c0c0 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #d4d4d4 !important;
+}
+
+/* ============================================================================
+   Interactive Elements - Crimson Accents
+   ============================================================================ */
+button,
+.button,
+.btn {
+	background-color: #7a0c0c !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #5a0909 !important;
+}
+
+button:hover,
+.button:hover,
+.btn:hover {
+	background-color: #a11212 !important;
+	color: #ffffff !important;
+	border-color: #7a0c0c !important;
+}
+
+button:active,
+.button:active,
+.btn:active {
+	background-color: #8d0e0e !important;
+}
+
+/* Links */
+a:link {
+	color: #c9a24d !important;
+}
+
+a:visited {
+	color: #b89540 !important;
+}
+
+a:hover {
+	color: #e0c070 !important;
+}
+
+/* ============================================================================
+   Selected/Active States - Muted Gold
+   ============================================================================ */
+.leftEntrySelected,
+.entrySelected,
+.contentEntrySelected,
+.selected,
+[selected] {
+	background-color: #c9a24d !important;
+	color: #0b0b0d !important;
+}
+
+.leftEntry:hover,
+.entry:hover,
+.contentEntry:hover,
+.menuEntry:hover,
+.fileEntry:hover {
+	background-color: #2a2a2e !important;
+	color: #ffffff !important;
+}
+
+.bar span:hover,
+.menuEntry:hover {
+	color: #c9a24d !important;
+}
+
+/* ============================================================================
+   Borders - Subtle crimson tint
+   ============================================================================ */
+.border,
+.bordered,
+input,
+textarea,
+select {
+	border-color: #3a1010 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: #7a0c0c !important;
+	outline: 1px solid #7a0c0c !important;
+}
+
+/* ============================================================================
+   Input Fields
+   ============================================================================ */
+input,
+textarea,
+select {
+	background-color: #1a1a1e !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #3a1010 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: #707070 !important;
+}
+
+/* ============================================================================
+   Scrollbars
+   ============================================================================ */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: #0b0b0d;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #3a1010;
+	border: 2px solid #0b0b0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #7a0c0c;
+}
+
+/* ============================================================================
+   Status Indicators
+   ============================================================================ */
+.success,
+.valid {
+	color: #c9a24d !important;
+}
+
+.error,
+.invalid {
+	color: #d41f1f !important;
+}
+
+.warning {
+	color: #d89020 !important;
+}
+
+/* ============================================================================
+   Tables and Lists
+   ============================================================================ */
+table {
+	border-color: #3a1010 !important;
+}
+
+th {
+	background-color: #0b0b0d !important;
+	color: #c9a24d !important;
+	border-color: #3a1010 !important;
+}
+
+td {
+	background-color: #1a1a1e !important;
+	border-color: #2a1010 !important;
+}
+
+tr:hover td {
+	background-color: #2a2a2e !important;
+}
+
+/* ============================================================================
+   Modal/Overlay Elements
+   ============================================================================ */
+.overlay,
+.modal,
+.popup,
+.dialog {
+	background-color: #0b0b0d !important;
+	border: 2px solid #7a0c0c !important;
+	box-shadow: 0 4px 20px rgba(122, 12, 12, 0.5) !important;
+}
+
+.overlayBackground,
+.modalBackground {
+	background-color: rgba(11, 11, 13, 0.85) !important;
+}
+
+/* ============================================================================
+   Logo and Branding
+   ============================================================================ */
+.logo {
+	background-color: #7a0c0c !important;
+}
+
+.logo:hover {
+	background-color: #a11212 !important;
+}
+
+/* ============================================================================
+   Workspace-Specific Elements
+   ============================================================================ */
+.shadingNode {
+	border: 1px solid #7a0c0c !important;
+}
+
+.shadingNode:hover {
+	border-color: #a11212 !important;
+}
+
+.contentTile {
+	background-color: #1a1a1e !important;
+	border: 1px solid #3a1010 !important;
+}
+
+.contentTile:hover {
+	background-color: #2a2a2e !important;
+	border-color: #7a0c0c !important;
+}
+
+/* ============================================================================
+   Code/Text Editor
+   ============================================================================ */
+code,
+pre,
+.code,
+.monospace {
+	background-color: #0b0b0d !important;
+	color: #e0e0e0 !important;
+	border: 1px solid #3a1010 !important;
+}
+
+.keyword {
+	color: #c9a24d !important;
+}
+
+.string {
+	color: #a8a8a8 !important;
+}
+
+.comment {
+	color: #606060 !important;
+	font-style: italic;
+}
+
+/* ============================================================================
+   Disabled States
+   ============================================================================ */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[disabled] {
+	background-color: #1a1a1e !important;
+	color: #505050 !important;
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* ============================================================================
+   Tooltips
+   ============================================================================ */
+.tooltip,
+[title]:hover::after {
+	background-color: #0b0b0d !important;
+	color: #c9a24d !important;
+	border: 1px solid #7a0c0c !important;
+}

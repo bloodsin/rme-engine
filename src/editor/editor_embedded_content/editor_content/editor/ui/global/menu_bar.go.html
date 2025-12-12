@@ -58,6 +58,7 @@
 			<span class="menuEntry" data-target="filePopup" onclick="clickFile">File</span>
 			<span class="menuEntry" data-target="editPopup" onclick="clickEdit">Edit</span>
 			<span class="menuEntry" data-target="createPopup" onclick="clickCreate">Create</span>
+			<span class="menuEntry" data-target="ravenmarkPopup" onclick="clickRavenMark">RavenMark</span>
 			<span class="menuEntry" data-target="helpPopup" onclick="clickHelp">Help</span>
 			<span id="tabStage" group="tabs" class="workspaceTab tabSelected" onclick="clickStage">Stage</span>
 			<span id="tabContent" group="tabs" class="workspaceTab" onclick="clickContent">Content</span>
@@ -91,6 +92,10 @@
 			<div class="popupEntry" onclick="clickNewCamera">New camera</div>
 			<div class="popupEntry" onclick="clickNewEntity">New entity</div>
 			<div class="popupEntry" onclick="clickNewLight">New light</div>
+		</div>
+		<div id="ravenmarkPopup" class="popup" onmiss="popupMiss">
+			<div class="popupEntry" onclick="clickDiagnostics">Diagnostics</div>
+			<div class="popupEntry" onclick="clickNetSessionInspector">NetSession Inspector</div>
 		</div>
 		<div id="helpPopup" class="popup" onmiss="popupMiss">
 			<div class="popupEntry" onclick="clickLogs">Logs</div>
