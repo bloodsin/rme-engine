@@ -66,6 +66,7 @@ func (hui *WorkspaceHierarchyUI) setupFuncs() map[string]func(*document.Element)
 		"selectEntity":    hui.selectEntity,
 		"entityDragStart": hui.entityDragStart,
 		"entityDrop":      hui.entityDrop,
+		"drop":            hui.hierarchyDrop,
 		"entityDragEnter": hui.entityDragEnter,
 		"entityDragExit":  hui.entityDragExit,
 	}
@@ -176,6 +177,23 @@ func (hui *WorkspaceHierarchyUI) entityDragStart(e *document.Element) {
 	windowing.SetDragData(HierarchyEntityDragData{hui, id})
 	windowing.OnDragStop.Add(hui.dragStopped)
 	hui.hierarchyDragPreview.UI.Show()
+}
+
+func (hui *WorkspaceHierarchyUI) hierarchyDrop(e *document.Element) {
+	defer tracing.NewRegion("WorkspaceHierarchyUI.hierarchyDrop").End()
+	// Drop on hierarchy area - remove parent
+	dd, ok := windowing.DragData().(HierarchyEntityDragData)
+	if !ok {
+		return
+	}
+	windowing.SetDragData(nil)
+	w := hui.workspace.Value()
+	man := w.stageView.Manager()
+	child, ok := man.EntityById(dd.id)
+	if !ok {
+		return
+	}
+	man.SetEntityParent(child, nil)
 }
 
 func (hui *WorkspaceHierarchyUI) entityDrop(e *document.Element) {

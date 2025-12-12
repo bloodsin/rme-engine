@@ -140,11 +140,17 @@ func (w *SettingsWorkspace) uiData() settingsWorkspaceData {
 	}
 }
 
+func (w *SettingsWorkspace) showTooltip(e *document.Element) {
+	// Tooltip functionality not yet implemented for settings workspace
+	// TODO: Add tooltip data map and display logic
+}
+
 func (w *SettingsWorkspace) funcMap() map[string]func(*document.Element) {
 	return map[string]func(*document.Element){
 		"showProjectSettings": w.showProjectSettings,
 		"showEditorSettings":  w.showEditorSettings,
 		"valueChanged":        w.valueChanged,
+		"showTooltip":         w.showTooltip,
 	}
 }
 

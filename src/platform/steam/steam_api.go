@@ -37,6 +37,7 @@
 package steam
 
 /*
+#cgo CPPFLAGS: -I../../../publishing/steam_sdk/public
 #cgo CXXFLAGS: -std=c++11
 #cgo windows LDFLAGS: -L../../libs -lsteam_api64 -lstdc++
 #cgo steamdeck LDFLAGS: -L../../libs -lsteam_api -lstdc++ -Wl,-rpath=../../libs
